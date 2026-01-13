@@ -1,0 +1,35 @@
+{
+  "name": "Component Playground",
+  "sections": {
+    "playground_header": {
+      "type": "playground-header",
+      "settings": {
+        "title": "Component Playground",
+        "description": "Test and preview components in isolation"
+      }
+    },
+    "playground_buttons": {
+      "type": "playground-buttons"
+    },
+    "playground_typography": {
+      "type": "playground-typography"
+    },
+    "playground_cards": {
+      "type": "playground-cards"
+    },
+    "playground_forms": {
+      "type": "playground-forms"
+    },
+    "playground_spacing": {
+      "type": "playground-spacing"
+    }
+  },
+  "order": [
+    "playground_header",
+    "playground_buttons",
+    "playground_typography",
+    "playground_cards",
+    "playground_forms",
+    "playground_spacing"
+  ]
+}

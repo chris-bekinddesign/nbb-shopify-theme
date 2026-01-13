@@ -1,0 +1,19 @@
+{
+  "name": "nbb-shopify-theme",
+  "version": "1.0.0",
+  "description": "NBB Shopify Theme with Component Playground",
+  "scripts": {
+    "dev": "shopify theme dev",
+    "push": "shopify theme push",
+    "pull": "shopify theme pull",
+    "share": "shopify theme share",
+    "check": "shopify theme check"
+  },
+  "keywords": [
+    "shopify",
+    "theme",
+    "liquid"
+  ],
+  "author": "NBB",
+  "license": "MIT"
+}

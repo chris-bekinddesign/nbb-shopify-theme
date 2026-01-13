@@ -1,0 +1,121 @@
+<div class="playground-section section">
+  <div class="page-width">
+    <div class="playground-component">
+      <h2>Spacing & Layout</h2>
+      <p class="component-description">Test spacing, grid layouts, and responsive behavior</p>
+
+      <div class="component-grid">
+        <div class="component-example">
+          <h3>Grid Layouts</h3>
+
+          <h4>2 Column Grid</h4>
+          <div class="grid grid--2-col" style="margin-bottom: 2rem;">
+            <div class="grid-item-demo">Column 1</div>
+            <div class="grid-item-demo">Column 2</div>
+          </div>
+
+          <h4>3 Column Grid</h4>
+          <div class="grid grid--3-col" style="margin-bottom: 2rem;">
+            <div class="grid-item-demo">Column 1</div>
+            <div class="grid-item-demo">Column 2</div>
+            <div class="grid-item-demo">Column 3</div>
+          </div>
+
+          <h4>4 Column Grid</h4>
+          <div class="grid grid--4-col">
+            <div class="grid-item-demo">Column 1</div>
+            <div class="grid-item-demo">Column 2</div>
+            <div class="grid-item-demo">Column 3</div>
+            <div class="grid-item-demo">Column 4</div>
+          </div>
+        </div>
+
+        <div class="component-example">
+          <h3>Page Width Container</h3>
+          <div class="page-width-demo">
+            <p>This content is constrained by the <code>page-width</code> class.</p>
+            <p><strong>Current max-width:</strong> {{ settings.page_width }}px</p>
+            <p><em>Change this in Theme Settings → Layout → Page Width</em></p>
+          </div>
+        </div>
+
+        <div class="component-example">
+          <h3>Section Spacing</h3>
+          <div class="spacing-demo">
+            <div class="spacing-example">
+              <p><strong>Current section spacing:</strong></p>
+              <p>Mobile: {{ settings.spacing_sections | times: 0.7 | round }}px</p>
+              <p>Desktop: {{ settings.spacing_sections }}px</p>
+              <p><em>Adjust in Theme Settings → Layout → Section Spacing</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-example">
+          <h3>Responsive Behavior</h3>
+          <p>Resize your browser window to see how grids adapt:</p>
+          <ul>
+            <li><strong>Mobile (< 750px):</strong> Single column</li>
+            <li><strong>Desktop (≥ 750px):</strong> Multiple columns</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .grid-item-demo {
+    padding: 2rem;
+    background-color: rgb(var(--color-base-background-2));
+    border: 2px dashed rgba(var(--color-base-text), 0.2);
+    text-align: center;
+    font-weight: var(--font-body-weight-bold);
+  }
+
+  .page-width-demo {
+    padding: 2rem;
+    background-color: rgb(var(--color-base-background-2));
+    border: 2px solid rgb(var(--color-base-accent-1));
+  }
+
+  .page-width-demo code {
+    padding: 0.2rem 0.5rem;
+    background-color: rgb(var(--color-base-background-1));
+    border-radius: 0.3rem;
+    font-family: monospace;
+  }
+
+  .spacing-demo {
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(var(--color-base-accent-1), 0.1) 0%, rgba(var(--color-base-accent-2), 0.1) 100%);
+    border-radius: 0.5rem;
+  }
+
+  .spacing-example {
+    padding: 2rem;
+    background-color: rgb(var(--color-base-background-1));
+    border-radius: 0.5rem;
+  }
+
+  .spacing-example p {
+    margin: 0.5rem 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Playground - Spacing",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Test spacing and layout components. These inherit from your theme layout settings."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Playground - Spacing"
+    }
+  ]
+}
+{% endschema %}

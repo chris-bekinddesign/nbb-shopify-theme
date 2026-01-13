@@ -1,0 +1,101 @@
+<div class="playground-section section">
+  <div class="page-width">
+    <div class="playground-component">
+      <h2>Typography Components</h2>
+      <p class="component-description">Test heading styles, body text, and font settings</p>
+
+      <div class="component-grid">
+        <div class="component-example">
+          <h3>Headings</h3>
+          <h1>Heading 1 - Main Title</h1>
+          <h2>Heading 2 - Section Title</h2>
+          <h3>Heading 3 - Subsection</h3>
+          <h4>Heading 4 - Small Title</h4>
+          <h5>Heading 5 - Tiny Title</h5>
+          <h6>Heading 6 - Smallest</h6>
+        </div>
+
+        <div class="component-example">
+          <h3>Body Text</h3>
+          <p>This is a regular paragraph with normal body text. It demonstrates the default font family, size, and line height settings that apply to most content on the site.</p>
+          <p><strong>This is bold text</strong> that stands out from regular content.</p>
+          <p><em>This is italic text</em> used for emphasis or quotes.</p>
+          <p><a href="#">This is a text link</a> that shows the link styling.</p>
+        </div>
+
+        <div class="component-example">
+          <h3>Lists</h3>
+          <ul>
+            <li>Unordered list item one</li>
+            <li>Unordered list item two</li>
+            <li>Unordered list item three</li>
+          </ul>
+          <ol>
+            <li>Ordered list item one</li>
+            <li>Ordered list item two</li>
+            <li>Ordered list item three</li>
+          </ol>
+        </div>
+
+        <div class="component-example">
+          <h3>Text Alignment</h3>
+          <p class="text-left">Left aligned text</p>
+          <p class="center">Center aligned text</p>
+          <p class="text-right">Right aligned text</p>
+        </div>
+      </div>
+
+      {%- if section.settings.show_settings_info -%}
+        <div class="settings-info">
+          <h4>Current Typography Settings:</h4>
+          <ul>
+            <li><strong>Body Font:</strong> {{ settings.type_body_font.family }}</li>
+            <li><strong>Heading Font:</strong> {{ settings.type_header_font.family }}</li>
+            <li><strong>Body Size:</strong> {{ settings.body_scale }}%</li>
+            <li><strong>Heading Size:</strong> {{ settings.heading_scale }}%</li>
+          </ul>
+          <p><em>Customize these in Theme Settings → Typography</em></p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .settings-info {
+    margin-top: 3rem;
+    padding: 2rem;
+    background-color: rgb(var(--color-base-background-2));
+    border-radius: 0.5rem;
+  }
+
+  .settings-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .settings-info li {
+    padding: 0.5rem 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Playground - Typography",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_settings_info",
+      "label": "Show Current Settings",
+      "default": true,
+      "info": "Display the current typography settings from theme customizer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Playground - Typography"
+    }
+  ]
+}
+{% endschema %}

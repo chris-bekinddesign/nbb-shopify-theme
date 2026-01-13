@@ -1,0 +1,86 @@
+<div class="hero-banner section" style="background-color: rgb(var(--color-base-background-2));">
+  <div class="page-width">
+    <div class="hero-banner__content center">
+      {%- if section.settings.title != blank -%}
+        <h1 class="hero-banner__title">{{ section.settings.title }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <p class="hero-banner__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--primary">
+          {{ section.settings.button_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero-banner {
+    padding: 8rem 0;
+  }
+
+  .hero-banner__content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-banner__title {
+    margin-bottom: 2rem;
+  }
+
+  .hero-banner__text {
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    color: rgba(var(--color-base-text), 0.8);
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero-banner {
+      padding: 4rem 0;
+    }
+
+    .hero-banner__title {
+      font-size: calc(var(--font-heading-scale) * 2.5rem);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Discover our amazing products"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

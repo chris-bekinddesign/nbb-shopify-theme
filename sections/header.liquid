@@ -1,0 +1,164 @@
+{% comment %}
+  Main header section - fully editable by clients through theme editor
+{% endcomment %}
+
+<header class="header">
+  <div class="page-width">
+    <div class="header__wrapper">
+      {%- if section.settings.logo != blank -%}
+        <a href="{{ routes.root_url }}" class="header__logo">
+          <img
+            src="{{ section.settings.logo | image_url: width: 300 }}"
+            alt="{{ shop.name }}"
+            width="auto"
+            height="{{ section.settings.logo_height }}"
+            loading="lazy"
+          >
+        </a>
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="header__logo-text">
+          <h1>{{ shop.name }}</h1>
+        </a>
+      {%- endif -%}
+
+      <nav class="header__nav" role="navigation">
+        <ul class="header__menu">
+          {%- for link in section.settings.menu.links -%}
+            <li class="header__menu-item">
+              <a href="{{ link.url }}" class="header__menu-link">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="header__icons">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="header__icon">
+            {% render 'icon-account' %}
+            <span class="visually-hidden">Account</span>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="header__icon">
+          {% render 'icon-cart' %}
+          <span class="visually-hidden">Cart</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    background-color: rgb(var(--color-base-background-1));
+    border-bottom: 1px solid rgba(var(--color-base-text), 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    gap: 2rem;
+  }
+
+  .header__logo img {
+    display: block;
+    height: auto;
+  }
+
+  .header__logo-text {
+    text-decoration: none;
+  }
+
+  .header__logo-text h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    color: rgb(var(--color-base-text));
+  }
+
+  .header__nav {
+    flex: 1;
+  }
+
+  .header__menu {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header__menu-link {
+    text-decoration: none;
+    color: rgb(var(--color-base-text));
+    font-weight: var(--font-body-weight);
+    transition: color 0.2s ease;
+  }
+
+  .header__menu-link:hover {
+    color: rgb(var(--color-base-accent-1));
+  }
+
+  .header__icons {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .header__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    color: rgb(var(--color-base-text));
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .header__icon:hover {
+    color: rgb(var(--color-base-accent-1));
+  }
+
+  @media screen and (max-width: 749px) {
+    .header__nav {
+      display: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Height",
+      "default": 50
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu",
+      "info": "Select a menu to display in the header"
+    }
+  ]
+}
+{% endschema %}

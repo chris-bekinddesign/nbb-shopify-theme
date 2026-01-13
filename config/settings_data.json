@@ -1,0 +1,55 @@
+{
+  "current": {
+    "colors_text": "#121212",
+    "colors_background_1": "#FFFFFF",
+    "colors_background_2": "#F3F3F3",
+    "colors_accent_1": "#121212",
+    "colors_accent_2": "#334FB4",
+    "colors_solid_button_labels": "#FFFFFF",
+    "type_header_font": "assistant_n4",
+    "heading_scale": 100,
+    "type_body_font": "assistant_n4",
+    "body_scale": 100,
+    "page_width": "1200",
+    "spacing_sections": 52,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_height": 50
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "footer-0": {
+            "type": "text",
+            "settings": {
+              "heading": "About Us",
+              "content": "<p>Tell your customers about your store and the products you offer.</p>"
+            }
+          },
+          "footer-1": {
+            "type": "menu",
+            "settings": {
+              "heading": "Quick Links",
+              "menu": "footer"
+            }
+          },
+          "footer-2": {
+            "type": "newsletter",
+            "settings": {
+              "heading": "Newsletter",
+              "description": "Subscribe to get special offers and updates."
+            }
+          }
+        },
+        "block_order": ["footer-0", "footer-1", "footer-2"],
+        "settings": {
+          "show_payment_icons": true
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

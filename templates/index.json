@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "title": "Welcome to {{ shop.name }}",
+        "text": "Start customizing your theme using the theme editor"
+      }
+    }
+  },
+  "order": ["hero"]
+}

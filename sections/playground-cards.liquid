@@ -1,0 +1,152 @@
+<div class="playground-section section">
+  <div class="page-width">
+    <div class="playground-component">
+      <h2>Card Components</h2>
+      <p class="component-description">Test card layouts and content blocks</p>
+
+      <div class="component-grid">
+        <div class="component-example">
+          <h3>Basic Cards</h3>
+          <div class="grid grid--3-col">
+            <div class="card">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px;"></div>
+              </div>
+              <div class="card__content">
+                <h4>Card Title</h4>
+                <p>This is a card with an image placeholder and some descriptive text content.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 200px;"></div>
+              </div>
+              <div class="card__content">
+                <h4>Card Title</h4>
+                <p>This is another card showing the consistent styling across components.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 200px;"></div>
+              </div>
+              <div class="card__content">
+                <h4>Card Title</h4>
+                <p>Cards are useful for displaying products, blog posts, or features.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-example">
+          <h3>Product Cards</h3>
+          <div class="grid grid--3-col">
+            <div class="card card--product">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+              </div>
+              <div class="card__content">
+                <h4>Product Name</h4>
+                <p class="price">$29.99</p>
+                <button class="button button--primary button--small">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="card card--product">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+              </div>
+              <div class="card__content">
+                <h4>Product Name</h4>
+                <p class="price"><s>$49.99</s> $39.99</p>
+                <button class="button button--primary button--small">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="card card--product">
+              <div class="card__media">
+                <div class="placeholder-image" style="background: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+              </div>
+              <div class="card__content">
+                <h4>Product Name</h4>
+                <p class="price">$59.99</p>
+                <button class="button button--secondary button--small">Sold Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    background-color: rgb(var(--color-base-background-1));
+    border: 1px solid rgba(var(--color-base-text), 0.1);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(var(--color-shadow), 0.1);
+  }
+
+  .card__media {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .card__content {
+    padding: 1.5rem;
+  }
+
+  .card__content h4 {
+    margin: 0 0 0.5rem 0;
+  }
+
+  .card__content p {
+    margin: 0.5rem 0;
+  }
+
+  .card--product .card__content {
+    text-align: center;
+  }
+
+  .card--product .price {
+    font-size: 1.8rem;
+    font-weight: var(--font-body-weight-bold);
+    color: rgb(var(--color-base-accent-1));
+    margin: 1rem 0;
+  }
+
+  .card--product .price s {
+    color: rgba(var(--color-base-text), 0.5);
+    margin-right: 0.5rem;
+  }
+
+  .placeholder-image {
+    width: 100%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Playground - Cards",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Cards are versatile components for displaying content. Customize colors in Theme Settings."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Playground - Cards"
+    }
+  ]
+}
+{% endschema %}

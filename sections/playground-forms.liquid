@@ -1,0 +1,228 @@
+<div class="playground-section section">
+  <div class="page-width">
+    <div class="playground-component">
+      <h2>Form Components</h2>
+      <p class="component-description">Test form inputs, labels, and validation states</p>
+
+      <div class="component-grid">
+        <div class="component-example">
+          <h3>Text Inputs</h3>
+          <form class="form-example">
+            <div class="field">
+              <label for="text-input">Text Input</label>
+              <input type="text" id="text-input" placeholder="Enter text here">
+            </div>
+
+            <div class="field">
+              <label for="email-input">Email Input</label>
+              <input type="email" id="email-input" placeholder="email@example.com">
+            </div>
+
+            <div class="field">
+              <label for="password-input">Password Input</label>
+              <input type="password" id="password-input" placeholder="••••••••">
+            </div>
+
+            <div class="field">
+              <label for="textarea-input">Textarea</label>
+              <textarea id="textarea-input" rows="4" placeholder="Enter longer text here"></textarea>
+            </div>
+          </form>
+        </div>
+
+        <div class="component-example">
+          <h3>Select & Checkboxes</h3>
+          <form class="form-example">
+            <div class="field">
+              <label for="select-input">Select Dropdown</label>
+              <select id="select-input">
+                <option>Option 1</option>
+                <option>Option 2</option>
+                <option>Option 3</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Checkboxes</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox"> Checkbox Option 1
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked> Checkbox Option 2
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox"> Checkbox Option 3
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Radio Buttons</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="radio-example" checked> Radio Option 1
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="radio-example"> Radio Option 2
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="radio-example"> Radio Option 3
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="component-example">
+          <h3>Form States</h3>
+          <form class="form-example">
+            <div class="field">
+              <label for="disabled-input">Disabled Input</label>
+              <input type="text" id="disabled-input" value="This is disabled" disabled>
+            </div>
+
+            <div class="field field--error">
+              <label for="error-input">Input with Error</label>
+              <input type="text" id="error-input" value="Invalid input">
+              <span class="field__error">This field is required</span>
+            </div>
+
+            <div class="field field--success">
+              <label for="success-input">Input with Success</label>
+              <input type="text" id="success-input" value="Valid input">
+              <span class="field__success">Looks good!</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="component-example">
+          <h3>Complete Form</h3>
+          <form class="form-example">
+            <div class="field">
+              <label for="full-name">Full Name *</label>
+              <input type="text" id="full-name" required>
+            </div>
+
+            <div class="field">
+              <label for="full-email">Email Address *</label>
+              <input type="email" id="full-email" required>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="button button--primary">Submit Form</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-example {
+    max-width: 500px;
+  }
+
+  .field {
+    margin-bottom: 2rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: var(--font-body-weight-bold);
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="password"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 1rem;
+    font-family: var(--font-body-family);
+    font-size: 1.5rem;
+    border: 1px solid rgba(var(--color-base-text), 0.2);
+    border-radius: 0.3rem;
+    background-color: rgb(var(--color-base-background-1));
+    color: rgb(var(--color-base-text));
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: rgb(var(--color-base-accent-1));
+    box-shadow: 0 0 0 3px rgba(var(--color-base-accent-1), 0.1);
+  }
+
+  .field input:disabled {
+    background-color: rgb(var(--color-base-background-2));
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .field--error input {
+    border-color: #dc2626;
+  }
+
+  .field--success input {
+    border-color: #16a34a;
+  }
+
+  .field__error {
+    display: block;
+    margin-top: 0.5rem;
+    color: #dc2626;
+    font-size: 1.3rem;
+  }
+
+  .field__success {
+    display: block;
+    margin-top: 0.5rem;
+    color: #16a34a;
+    font-size: 1.3rem;
+  }
+
+  .checkbox-group,
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .checkbox-label,
+  .radio-label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    cursor: pointer;
+  }
+
+  .checkbox-label input,
+  .radio-label input {
+    margin-right: 0.8rem;
+    cursor: pointer;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Playground - Forms",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Test form components and input states. Forms inherit colors from your theme settings."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Playground - Forms"
+    }
+  ]
+}
+{% endschema %}

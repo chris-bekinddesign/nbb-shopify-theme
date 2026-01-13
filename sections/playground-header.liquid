@@ -1,0 +1,42 @@
+{{ 'playground.css' | asset_url | stylesheet_tag }}
+
+<div class="playground-section">
+  <div class="page-width">
+    <div class="playground-header">
+      <h1>{{ section.settings.title }}</h1>
+      {%- if section.settings.description != blank -%}
+        <p class="playground-description">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      <div class="playground-info">
+        <p><strong>Purpose:</strong> Use this page to test and preview UI components before implementing them in your theme.</p>
+        <p><strong>How to use:</strong> Scroll through each section to see different component variations. Customize settings in the theme editor to see changes in real-time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Playground Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Component Playground"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Test and preview components in isolation"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Playground Header"
+    }
+  ]
+}
+{% endschema %}

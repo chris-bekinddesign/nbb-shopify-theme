@@ -1,0 +1,134 @@
+/* Component Playground Styles */
+
+.playground-section {
+  padding: var(--spacing-sections-mobile) 0;
+  border-bottom: 1px solid rgba(var(--color-base-text), 0.1);
+}
+
+@media screen and (min-width: 750px) {
+  .playground-section {
+    padding: var(--spacing-sections-desktop) 0;
+  }
+}
+
+.playground-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.playground-description {
+  font-size: 1.8rem;
+  color: rgba(var(--color-base-text), 0.7);
+  margin: 1rem 0 2rem;
+}
+
+.playground-info {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: rgb(var(--color-base-background-2));
+  border-radius: 0.5rem;
+  text-align: left;
+}
+
+.playground-info p {
+  margin: 1rem 0;
+}
+
+.playground-component {
+  margin-bottom: 4rem;
+}
+
+.playground-component h2 {
+  margin-bottom: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgb(var(--color-base-accent-1));
+}
+
+.component-description {
+  font-size: 1.6rem;
+  color: rgba(var(--color-base-text), 0.7);
+  margin-bottom: 3rem;
+}
+
+.component-grid {
+  display: grid;
+  gap: 4rem;
+}
+
+.component-example {
+  padding: 2rem;
+  background-color: rgb(var(--color-base-background-1));
+  border: 1px solid rgba(var(--color-base-text), 0.1);
+  border-radius: 0.5rem;
+}
+
+.component-example h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: rgb(var(--color-base-accent-1));
+}
+
+.component-example h4 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+/* Code Examples */
+.code-example {
+  margin-top: 2rem;
+  border: 1px solid rgba(var(--color-base-text), 0.2);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.code-example summary {
+  padding: 1rem;
+  background-color: rgb(var(--color-base-background-2));
+  cursor: pointer;
+  font-weight: var(--font-body-weight-bold);
+}
+
+.code-example summary:hover {
+  background-color: rgba(var(--color-base-text), 0.05);
+}
+
+.code-example pre {
+  margin: 0;
+  padding: 2rem;
+  background-color: rgb(var(--color-base-background-1));
+  overflow-x: auto;
+}
+
+.code-example code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 749px) {
+  .playground-header h1 {
+    font-size: calc(var(--font-heading-scale) * 3rem);
+  }
+
+  .component-grid {
+    gap: 2rem;
+  }
+
+  .component-example {
+    padding: 1.5rem;
+  }
+}
+
+/* Print styles for documentation */
+@media print {
+  .playground-section {
+    page-break-inside: avoid;
+  }
+
+  .code-example {
+    page-break-inside: avoid;
+  }
+}
